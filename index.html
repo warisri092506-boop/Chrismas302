@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11100e">
+<title>Christmas Wonderland | A Winter Celebration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#171512;--night:#0c1119;--gold:#d9b879;--gold2:#f3dfb6;--red:#7f2424;--paper:#f4efe5;--muted:#bcb3a4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:#f8f3e9;font-family:'Kanit',sans-serif;font-weight:300}
+a{color:inherit}.topbar{position:sticky;top:0;z-index:20;background:rgba(12,13,15,.94);backdrop-filter:blur(16px);border-bottom:1px solid #b99a5c55}
+.nav{max-width:1500px;margin:auto;min-height:72px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{font:italic 600 24px 'Playfair Display',serif;color:var(--gold2);white-space:nowrap;letter-spacing:.3px}
+.links{display:flex;align-items:center;gap:clamp(14px,3vw,42px);flex-wrap:wrap}.links a{text-decoration:none;color:#f5eee1;font-size:15px;letter-spacing:.4px;transition:.2s}.links a:hover{color:var(--gold)}
+.hero{min-height:690px;position:relative;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,rgba(5,8,12,.84) 0%,rgba(5,8,12,.48) 44%,rgba(5,8,12,.05) 100%),url('https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=2400&q=90') center 48%/cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0c1119 0%,transparent 28%,transparent 80%,#0c111955 100%);pointer-events:none}
+.hero-copy{position:relative;z-index:1;width:min(760px,90%);margin-left:clamp(24px,9vw,150px);padding:80px 0}
+.kicker{color:var(--gold);letter-spacing:5px;text-transform:uppercase;font-size:12px}.hero h1{font:600 clamp(60px,9vw,120px)/.98 'Playfair Display',serif;letter-spacing:-2px;margin:22px 0;color:#fff2d8;text-shadow:0 8px 40px #0008}.hero p{font:400 clamp(17px,2vw,23px)/1.7 'Playfair Display',serif;color:#f1e5d1;max-width:520px}.ornament{width:150px;height:1px;background:var(--gold);margin:28px 0}
+.btn{display:inline-block;margin-top:18px;padding:12px 25px;border:1px solid var(--gold);border-radius:2px;color:#fff4dc;text-decoration:none;letter-spacing:1px;font-size:14px;transition:.25s}.btn:hover{background:var(--gold);color:#171512}
+.section{padding:95px max(6vw,22px);scroll-margin-top:80px}.section-head{text-align:center;margin:0 auto 48px;max-width:850px}.section-head .eyebrow{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}h2{font:600 clamp(34px,5vw,58px)/1.2 'Playfair Display',serif;color:var(--gold2);margin:12px 0}.section-head p{color:#c7c0b5;font-size:17px;line-height:1.8;margin:12px 0}
+.story-grid{max-width:1320px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#b89b6744;border:1px solid #b89b6744}
+.story-card{background:linear-gradient(145deg,#191a1b,#101419);padding:clamp(25px,4vw,55px)}.story-card h3{font:italic 600 30px 'Playfair Display',serif;color:var(--gold);margin:0 0 22px}.story-card .history-line,.story-card .faith-line{font-size:18px;line-height:1.9;color:#e9e1d5;margin:0 0 12px}.history-line span,.faith-line span{display:inline-block;color:var(--gold);font-size:12px;min-width:30px;vertical-align:middle}
+.more{display:block;margin:22px auto 0;background:transparent;border:1px solid #b99b67;color:var(--gold2);padding:10px 22px;font:400 14px 'Kanit';cursor:pointer}.more:hover{background:#b99b67;color:#161412}
+.full-story{display:none;margin-top:20px}.full-story.open{display:block}
+.band{background:linear-gradient(120deg,#161b22,#0d1219);border-top:1px solid #c5a66a33;border-bottom:1px solid #c5a66a33}
+.game-shell{max-width:850px;margin:auto;background:#f4efe5;color:#24211c;padding:clamp(22px,5vw,55px);text-align:center;border:1px solid #d3b87e;box-shadow:0 25px 80px #0007}
+.game-label{font-size:12px;letter-spacing:3px;color:#8c6b37}.santa{font-size:74px;display:inline-block;margin:10px 0;filter:drop-shadow(0 8px 5px #0002)}.santa.happy{animation:joy .7s ease}.santa.sad{animation:weep .7s ease}
+@keyframes joy{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-42px) rotate(-12deg)}60%{transform:translateY(-14px) rotate(12deg)}}
+@keyframes weep{0%,100%{transform:translateY(0)}30%{transform:translateY(-18px) rotate(-9deg)}60%{transform:translateY(5px) rotate(9deg)}}
+.progress{height:5px;background:#ddd4c5;margin:22px 0 14px}.progress span{height:100%;width:0;display:block;background:var(--red);transition:width .3s}.question{font-size:23px;font-weight:500;margin:25px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answers button,.game-action{border:1px solid #a88a58;background:#fffdf8;color:#28231d;padding:14px 16px;font:400 16px 'Kanit';cursor:pointer;transition:.2s}.answers button:hover,.game-action:hover{background:#7f2424;color:white}.answers button:disabled{cursor:default;opacity:1}.answers button.correct{background:#315a43;color:white}.answers button.wrong{background:#8c2929;color:white}.feedback{min-height:34px;margin:18px 0;font-size:18px}.game-action{background:#7f2424;color:white;padding:11px 24px}
+.qr-section{background:linear-gradient(180deg,#111820,#080c12);text-align:center}.qr-wrap{position:relative;width:min(100%,1100px);margin:36px auto 0;line-height:0}.qr-art{width:100%;height:auto;display:block;box-shadow:0 22px 70px #0009}.qr-overlay{position:absolute;left:35.8%;top:35.2%;width:30.4%;height:51.5%;display:grid;place-items:center;overflow:hidden}.qr-overlay img{width:100%;height:100%;object-fit:contain}.qr-overlay span{font-size:clamp(11px,1.8vw,20px);line-height:1.5;color:#8e8171;background:#ffffffb8;padding:10px;text-align:center}.upload{margin:20px auto;color:#e8d9bf}.upload input{max-width:100%;font:14px 'Kanit';color:#eee}
+.references{max-width:950px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}.reference{border:1px solid #b99b6744;background:#ffffff08;padding:20px}.reference strong{color:var(--gold2);font-weight:500}.reference p{color:#c4c0b9;font-size:14px;line-height:1.6}.reference a{color:var(--gold);font-size:14px}
+.footer{background:#06090d;text-align:center;padding:55px 20px;border-top:1px solid #b99b6744}.footer .wish{font:italic 600 30px 'Playfair Display',serif;color:var(--gold2)}.footer p{color:#bcb3a4}.footnote{font-size:12px;color:#777}
+@media(max-width:760px){.nav{padding:14px 18px;align-items:flex-start;flex-direction:column}.links{gap:13px}.links a{font-size:13px}.hero{min-height:600px;background-position:58% center}.hero-copy{margin-left:24px}.story-grid{grid-template-columns:1fr}.story-card .history-line,.story-card .faith-line{font-size:16px}.answers,.references{grid-template-columns:1fr}.section{padding:68px 16px}.qr-overlay span{font-size:10px;padding:3px}}
+</style></head>
+<body>
+<div class="topbar"><nav class="nav"><div class="logo">✧ Christmas Wonderland</div><div class="links">
+<a href="#home">⌂ Home</a><a href="#stories">✦ Event</a><a href="#christianity">✧ About</a><a href="#qr">▧ Gallery</a><a href="#references">✉ Contact</a><a href="#game">Mini Game</a>
+</div></nav></div>
+<header class="hero" id="home"><div class="hero-copy"><div class="kicker">A winter celebration</div><h1>Merry<br>Christmas</h1><div class="ornament"></div><p>May the warmth of the season bring peace, joy and beautiful moments to you and everyone you love.</p><a class="btn" href="#stories">DISCOVER THE STORY</a></div></header>
+
+<section class="section" id="stories"><div class="section-head"><div class="eyebrow">Tradition · History · Meaning</div><h2>The Story of Christmas</h2><p>เรียนรู้ความเป็นมาของวันคริสต์มาสและพัฒนาการของประเพณีที่สืบทอดมาจนถึงปัจจุบัน</p></div>
+<div class="story-grid"><article class="story-card"><h3>✧ ประวัติวันคริสต์มาส</h3><div id="historyShort"></div><div class="full-story" id="historyMore"><p class="history-line"><span>01</span>วันคริสต์มาสเป็นเทศกาลสำคัญที่มีผู้คนทั่วโลกเฉลิมฉลองในวันที่ 25 ธันวาคมของทุกปี</p>
+<p class="history-line"><span>02</span>สำหรับชาวคริสต์ วันนี้เป็นวันที่ระลึกถึงการประสูติของพระเยซูคริสต์</p>
+<p class="history-line"><span>03</span>คำว่า Christmas มีรากมาจากคำภาษาอังกฤษเก่าที่เกี่ยวข้องกับพิธีมิสซาของพระคริสต์</p>
+<p class="history-line"><span>04</span>เรื่องราวการประสูติของพระเยซูปรากฏอยู่ในพระวรสารมัทธิวและลูกาในคัมภีร์ไบเบิล</p>
+<p class="history-line"><span>05</span>พระคัมภีร์ไม่ได้ระบุวันหรือเดือนที่แน่นอนว่าพระเยซูประสูติเมื่อใด</p>
+<p class="history-line"><span>06</span>ดังนั้นวันที่ 25 ธันวาคมจึงเป็นวันที่กำหนดขึ้นเพื่อใช้ในการเฉลิมฉลองทางศาสนา</p>
+<p class="history-line"><span>07</span>หลักฐานเกี่ยวกับการฉลองวันประสูติของพระเยซูในวันที่ 25 ธันวาคมปรากฏชัดในคริสต์ศตวรรษที่ 4</p>
+<p class="history-line"><span>08</span>บันทึกจากกรุงโรมกล่าวถึงการฉลองดังกล่าวใน ค.ศ. 336</p>
+<p class="history-line"><span>09</span>ก่อนที่คริสต์มาสจะเป็นเทศกาลสำคัญ เทศกาลอีสเตอร์มีความสำคัญมากในชุมชนคริสเตียนยุคแรก</p>
+<p class="history-line"><span>10</span>ในบางพื้นที่ของคริสต์ศาสนายุคแรกมีการระลึกถึงการประสูติและการรับบัพติศมาของพระเยซูในวันที่ 6 มกราคม</p>
+<p class="history-line"><span>11</span>ต่อมาคริสตจักรในกรุงโรมใช้วันที่ 25 ธันวาคมสำหรับการฉลองการประสูติ</p>
+<p class="history-line"><span>12</span>ธรรมเนียมการฉลองในวันที่ 25 ธันวาคมค่อย ๆ แพร่กระจายไปยังชุมชนคริสเตียนในภูมิภาคอื่น</p>
+<p class="history-line"><span>13</span>นักประวัติศาสตร์เสนอคำอธิบายหลายแนวทางเกี่ยวกับที่มาของวันที่ 25 ธันวาคม</p>
+<p class="history-line"><span>14</span>แนวคิดหนึ่งเชื่อมโยงวันดังกล่าวกับเทศกาลฤดูหนาวในโลกโรมัน</p>
+<p class="history-line"><span>15</span>อีกแนวคิดหนึ่งอธิบายว่าการคำนวณทางศาสนาอาจมีส่วนในการกำหนดวันฉลอง</p>
+<p class="history-line"><span>16</span>อย่างไรก็ตาม ยังไม่มีข้อสรุปเดียวที่นักวิชาการทุกคนเห็นตรงกัน</p>
+<p class="history-line"><span>17</span>ในยุคกลาง คริสต์มาสกลายเป็นเทศกาลที่มีพิธีกรรมทางศาสนาและกิจกรรมของชุมชน</p>
+<p class="history-line"><span>18</span>ผู้คนเข้าร่วมพิธีในโบสถ์ สวดมนต์ และร่วมรับประทานอาหาร</p>
+<p class="history-line"><span>19</span>ธรรมเนียมการร้องเพลงเกี่ยวกับการประสูติของพระเยซูค่อย ๆ พัฒนาขึ้น</p>
+<p class="history-line"><span>20</span>เพลงคริสต์มาสหรือแครอลถูกใช้เพื่อถ่ายทอดเรื่องราวและบรรยากาศของเทศกาล</p>
+<p class="history-line"><span>21</span>การแสดงละครเกี่ยวกับการประสูติช่วยให้ผู้คนเข้าใจเรื่องราวทางศาสนา</p>
+<p class="history-line"><span>22</span>ประเพณีคริสต์มาสแตกต่างกันไปตามประเทศ ภาษา และวัฒนธรรม</p>
+<p class="history-line"><span>23</span>ต้นคริสต์มาสเป็นหนึ่งในสัญลักษณ์ที่ได้รับความนิยมอย่างแพร่หลาย</p>
+<p class="history-line"><span>24</span>ธรรมเนียมการประดับต้นไม้เขียวชอุ่มในช่วงฤดูหนาวมีความเกี่ยวข้องกับยุโรป</p>
+<p class="history-line"><span>25</span>การตกแต่งต้นคริสต์มาสแบบสมัยใหม่ได้รับความนิยมมากขึ้นในดินแดนที่ใช้ภาษาเยอรมัน</p>
+<p class="history-line"><span>26</span>ต่อมาผู้คนในยุโรปและอเมริกาเหนือรับธรรมเนียมนี้ไปปรับใช้</p>
+<p class="history-line"><span>27</span>ผู้คนประดับต้นไม้ด้วยเทียน เครื่องประดับ ลูกบอลสี และไฟประดับ</p>
+<p class="history-line"><span>28</span>ดาวที่ยอดต้นคริสต์มาสมักสื่อถึงดาวที่เกี่ยวข้องกับเรื่องราวของนักปราชญ์</p>
+<p class="history-line"><span>29</span>พวงมาลัยคริสต์มาสมักทำจากใบไม้เขียวและประดับด้วยริบบิ้นหรือผลเบอร์รี</p>
+<p class="history-line"><span>30</span>สีเขียว สีแดง สีขาว และสีทองกลายเป็นสีที่พบได้บ่อยในงานตกแต่ง</p>
+<p class="history-line"><span>31</span>การแลกเปลี่ยนของขวัญเป็นกิจกรรมที่ได้รับความนิยมในหลายครอบครัว</p>
+<p class="history-line"><span>32</span>ธรรมเนียมการให้ของขวัญอาจเชื่อมโยงกับเรื่องราวของนักปราชญ์ที่นำของถวายมาให้พระเยซู</p>
+<p class="history-line"><span>33</span>การให้ของขวัญในปัจจุบันยังสื่อถึงน้ำใจ ความห่วงใย และการแบ่งปัน</p>
+<p class="history-line"><span>34</span>นักบุญนิโคลัสเป็นบุคคลทางประวัติศาสตร์และศาสนาที่มีอิทธิพลต่อภาพลักษณ์ของซานตาคลอส</p>
+<p class="history-line"><span>35</span>เรื่องเล่าเกี่ยวกับนักบุญนิโคลัสกล่าวถึงการช่วยเหลือผู้ยากไร้และการมอบของขวัญ</p>
+<p class="history-line"><span>36</span>เมื่อเวลาผ่านไป เรื่องเล่าหลายวัฒนธรรมได้ผสมผสานจนเกิดภาพซานตาคลอสที่คุ้นเคย</p>
+<p class="history-line"><span>37</span>ภาพซานตาคลอสสมัยใหม่มักเป็นชายสูงวัยใจดี สวมชุดสีแดงและมีเคราสีขาว</p>
+<p class="history-line"><span>38</span>กวางเรนเดียร์และเลื่อนหิมะกลายเป็นส่วนหนึ่งของเรื่องเล่าคริสต์มาสสมัยนิยม</p>
+<p class="history-line"><span>39</span>ถุงเท้าที่แขวนไว้รอของขวัญเป็นอีกหนึ่งธรรมเนียมที่พบในหลายประเทศ</p>
+<p class="history-line"><span>40</span>การส่งบัตรอวยพรคริสต์มาสเริ่มได้รับความนิยมในอังกฤษช่วงคริสต์ศตวรรษที่ 19</p>
+<p class="history-line"><span>41</span>บัตรอวยพรช่วยให้ผู้คนส่งความปรารถนาดีไปยังครอบครัวและเพื่อนที่อยู่ห่างไกล</p>
+<p class="history-line"><span>42</span>อาหารคริสต์มาสมีความหลากหลาย เช่น ไก่งวง ขนมปัง เค้ก และขนมประจำท้องถิ่น</p>
+<p class="history-line"><span>43</span>บางประเทศมีขนมเฉพาะเทศกาล เช่น พุดดิ้ง ผลไม้แห้ง หรือขนมปังเครื่องเทศ</p>
+<p class="history-line"><span>44</span>การรวมตัวรับประทานอาหารเป็นโอกาสให้สมาชิกครอบครัวใช้เวลาร่วมกัน</p>
+<p class="history-line"><span>45</span>ในหลายเมืองมีตลาดคริสต์มาสที่จำหน่ายอาหาร ของตกแต่ง และงานฝีมือ</p>
+<p class="history-line"><span>46</span>แสงไฟประดับตามถนนและอาคารช่วยสร้างบรรยากาศแห่งการเฉลิมฉลอง</p>
+<p class="history-line"><span>47</span>การแสดงดนตรีและกิจกรรมชุมชนเป็นส่วนหนึ่งของเทศกาลในหลายพื้นที่</p>
+<p class="history-line"><span>48</span>คริสต์มาสแพร่หลายไปทั่วโลกพร้อมกับการเดินทาง การย้ายถิ่น และวัฒนธรรมสมัยใหม่</p>
+<p class="history-line"><span>49</span>บางประเทศเฉลิมฉลองท่ามกลางหิมะ ขณะที่ประเทศเขตร้อนจัดงานในอากาศอบอุ่น</p>
+<p class="history-line"><span>50</span>ในประเทศไทยมีการประดับตกแต่งสถานที่ จัดกิจกรรมโรงเรียน และแลกของขวัญ</p>
+<p class="history-line"><span>51</span>ผู้คนที่นับถือศาสนาต่างกันอาจร่วมกิจกรรมทางวัฒนธรรมได้โดยเคารพความเชื่อของกันและกัน</p>
+<p class="history-line"><span>52</span>สำหรับคริสเตียน คริสต์มาสเป็นเวลาระลึกถึงความรัก ความหวัง และสันติสุข</p>
+<p class="history-line"><span>53</span>สำหรับผู้คนทั่วไป เทศกาลนี้ยังเป็นโอกาสแห่งการพบปะและแบ่งปัน</p>
+<p class="history-line"><span>54</span>ความหมายของคริสต์มาสจึงมีทั้งมิติทางศาสนา สังคม และวัฒนธรรม</p>
+<p class="history-line"><span>55</span>รูปแบบการฉลองเปลี่ยนแปลงไปตามยุคสมัย แต่หลายครอบครัวยังคงรักษาธรรมเนียมของตน</p>
+<p class="history-line"><span>56</span>การเรียนรู้ประวัติคริสต์มาสช่วยให้เข้าใจที่มาของสัญลักษณ์และประเพณีต่าง ๆ</p>
+<p class="history-line"><span>57</span>เมื่อเข้าใจความเป็นมา เราจะเห็นว่าคริสต์มาสมีพัฒนาการยาวนานและหลากหลาย</p></div><button class="more" data-target="historyMore">อ่านประวัติฉบับเต็ม</button></article>
+<article class="story-card" id="christianity"><h3>✧ ประวัติศาสนาคริสต์</h3><div id="faithShort"></div><div class="full-story" id="faithMore"><p class="faith-line"><span>01</span>ศาสนาคริสต์เป็นศาสนาที่มีรากฐานเกิดขึ้นในคริสต์ศตวรรษที่ 1</p>
+<p class="faith-line"><span>02</span>ศาสนานี้เกิดขึ้นในดินแดนยูเดีย ซึ่งขณะนั้นอยู่ภายใต้อำนาจของจักรวรรดิโรมัน</p>
+<p class="faith-line"><span>03</span>ศาสนาคริสต์มีรากทางประวัติศาสตร์เชื่อมโยงกับศาสนายูดาย</p>
+<p class="faith-line"><span>04</span>บุคคลสำคัญที่สุดของศาสนาคริสต์คือพระเยซูคริสต์</p>
+<p class="faith-line"><span>05</span>คริสเตียนเชื่อว่าพระเยซูเป็นพระบุตรของพระเจ้าและเป็นพระผู้ช่วยให้รอด</p>
+<p class="faith-line"><span>06</span>คำสอนของพระเยซูเน้นความรักต่อพระเจ้าและเพื่อนมนุษย์</p>
+<p class="faith-line"><span>07</span>พระองค์สอนให้เมตตา ให้อภัย และช่วยเหลือผู้ที่ต้องการความช่วยเหลือ</p>
+<p class="faith-line"><span>08</span>เรื่องราวชีวิตและคำสอนของพระเยซูถูกรวบรวมไว้ในพระคัมภีร์ภาคพันธสัญญาใหม่</p>
+<p class="faith-line"><span>09</span>พระคัมภีร์ไบเบิลเป็นคัมภีร์ศักดิ์สิทธิ์ของชาวคริสต์</p>
+<p class="faith-line"><span>10</span>ไบเบิลประกอบด้วยพันธสัญญาเดิมและพันธสัญญาใหม่</p>
+<p class="faith-line"><span>11</span>พันธสัญญาเดิมมีเรื่องราวและคัมภีร์ที่มีรากร่วมกับประเพณียูดาย</p>
+<p class="faith-line"><span>12</span>พันธสัญญาใหม่กล่าวถึงพระเยซู อัครสาวก และชุมชนคริสเตียนยุคแรก</p>
+<p class="faith-line"><span>13</span>หลังจากพระเยซูสิ้นพระชนม์ ผู้ติดตามได้เผยแผ่คำสอนของพระองค์</p>
+<p class="faith-line"><span>14</span>อัครสาวกเปาโลมีบทบาทสำคัญในการเผยแผ่ศาสนาคริสต์ในโลกเมดิเตอร์เรเนียน</p>
+<p class="faith-line"><span>15</span>ชุมชนคริสเตียนยุคแรกเติบโตขึ้นในเมืองต่าง ๆ ของจักรวรรดิโรมัน</p>
+<p class="faith-line"><span>16</span>ในช่วงแรก คริสเตียนบางกลุ่มเผชิญข้อจำกัดและการกดดันจากผู้มีอำนาจ</p>
+<p class="faith-line"><span>17</span>คริสต์ศาสนาค่อย ๆ ขยายตัวผ่านการเดินทาง การสอน และเครือข่ายชุมชน</p>
+<p class="faith-line"><span>18</span>จักรพรรดิคอนสแตนตินมีบทบาทสำคัญต่อสถานะของคริสต์ศาสนาในจักรวรรดิโรมัน</p>
+<p class="faith-line"><span>19</span>ค.ศ. 313 มีการประกาศนโยบายที่เปิดเสรีให้คริสเตียนนับถือศาสนาได้</p>
+<p class="faith-line"><span>20</span>ต่อมาคริสต์ศาสนามีอิทธิพลเพิ่มขึ้นในสังคมและการเมืองของจักรวรรดิ</p>
+<p class="faith-line"><span>21</span>เมื่อเวลาผ่านไป คริสต์ศาสนาได้พัฒนาเป็นนิกายและธรรมเนียมที่หลากหลาย</p>
+<p class="faith-line"><span>22</span>นิกายสำคัญในปัจจุบัน ได้แก่ โรมันคาทอลิก อีสเทิร์นออร์ทอดอกซ์ และโปรเตสแตนต์</p>
+<p class="faith-line"><span>23</span>แต่ละนิกายมีรูปแบบพิธีกรรมและการจัดระเบียบคริสตจักรที่แตกต่างกัน</p>
+<p class="faith-line"><span>24</span>คริสเตียนจำนวนมากเชื่อในพระเจ้าองค์เดียวและแนวคิดตรีเอกภาพ</p>
+<p class="faith-line"><span>25</span>ตรีเอกภาพกล่าวถึงพระบิดา พระบุตร และพระจิต ตามความเชื่อของคริสต์ศาสนาส่วนใหญ่</p>
+<p class="faith-line"><span>26</span>พิธีบัพติศมาเป็นพิธีสำคัญที่แสดงถึงการเริ่มต้นชีวิตแห่งความเชื่อ</p>
+<p class="faith-line"><span>27</span>พิธีศีลมหาสนิทเป็นพิธีระลึกถึงพระกระยาหารมื้อสุดท้ายของพระเยซู</p>
+<p class="faith-line"><span>28</span>วันอาทิตย์เป็นวันนมัสการที่สำคัญของคริสเตียนจำนวนมาก</p>
+<p class="faith-line"><span>29</span>เทศกาลสำคัญของศาสนาคริสต์ ได้แก่ คริสต์มาสและอีสเตอร์</p>
+<p class="faith-line"><span>30</span>คริสต์มาสระลึกถึงการประสูติของพระเยซู ส่วนอีสเตอร์ระลึกถึงการฟื้นคืนพระชนม์</p>
+<p class="faith-line"><span>31</span>คริสต์ศาสนามีบทบาทต่อศิลปะ ดนตรี วรรณกรรม สถาปัตยกรรม และการศึกษา</p>
+<p class="faith-line"><span>32</span>ปัจจุบันมีชุมชนคริสเตียนอยู่ในประเทศต่าง ๆ ทั่วโลกและมีความหลากหลายทางวัฒนธรรม</p>
+<p class="faith-line"><span>33</span>การศึกษาประวัติศาสนาคริสต์ช่วยให้เข้าใจพัฒนาการทางประวัติศาสตร์และความเชื่อของผู้คน</p>
+<p class="faith-line"><span>34</span>การเรียนรู้ศาสนาต่าง ๆ ควรทำด้วยความเคารพและเปิดใจต่อความแตกต่าง</p></div><button class="more" data-target="faithMore">อ่านประวัติฉบับเต็ม</button></article></div></section>
+
+<section class="section band" id="game"><div class="section-head"><div class="eyebrow">Play · Learn · Celebrate</div><h2>Christmas Mini Game</h2><p>ตอบคำถามความรู้ 15 ข้อเกี่ยวกับวันคริสต์มาสและศาสนาคริสต์</p></div>
+<div class="game-shell"><div class="game-label">CHRISTMAS KNOWLEDGE CHALLENGE</div><div id="santa" class="santa">🎅</div><div id="score">คะแนน 0 / 15</div><div class="progress"><span id="bar"></span></div><div id="counter">ข้อ 1 จาก 15</div><div class="question" id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><button class="game-action" id="next" hidden>ข้อต่อไป →</button><button class="game-action" id="restart" hidden>เล่นอีกครั้ง</button></div></section>
+
+<section class="section qr-section" id="qr"><div class="section-head"><div class="eyebrow">Scan · Discover · Share</div><h2>Scan QR Code</h2><p>สแกนเพื่อเข้าชมเว็บไซต์ หรือเพิ่ม QR Code ของคุณลงในกรอบคริสต์มาส</p></div>
+<div class="qr-wrap"><img class="qr-art" src="christmas-qr-frame.webp" alt="กรอบ QR Code คริสต์มาส"><div class="qr-overlay" id="qrPreview"><span>วาง QR Code<br>ตรงนี้</span></div></div>
+<div class="upload"><label for="qrUpload">เพิ่มรูป QR Code ของเว็บไซต์: </label><input type="file" id="qrUpload" accept="image/*"></div></section>
+
+<section class="section" id="references"><div class="section-head"><div class="eyebrow">Further reading</div><h2>References & Sources</h2><p>แหล่งข้อมูลสำหรับค้นคว้าเพิ่มเติมเกี่ยวกับประวัติคริสต์มาสและศาสนาคริสต์</p></div><div class="references">
+<div class="reference"><strong>History.com — History of Christmas</strong><p>ภาพรวมประวัติและธรรมเนียมคริสต์มาส</p><a href="https://www.history.com/articles/history-of-christmas" target="_blank" rel="noopener">อ่านเพิ่มเติม ↗</a></div>
+<div class="reference"><strong>Biblical Archaeology Society</strong><p>ข้อมูลเกี่ยวกับที่มาของวันที่ 25 ธันวาคม</p><a href="https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/jesus-historical-jesus/how-december-25-became-christmas/" target="_blank" rel="noopener">อ่านเพิ่มเติม ↗</a></div>
+<div class="reference"><strong>Oxford Academic — Christmas</strong><p>งานวิชาการเกี่ยวกับประวัติและธรรมเนียมคริสต์มาส</p><a href="https://academic.oup.com/edited-volume/34256" target="_blank" rel="noopener">อ่านเพิ่มเติม ↗</a></div>
+<div class="reference"><strong>World History Encyclopedia — Early Christianity</strong><p>ประวัติศาสนาคริสต์ยุคแรก</p><a href="https://www.worldhistory.org/article/1205/early-christianity/" target="_blank" rel="noopener">อ่านเพิ่มเติม ↗</a></div>
+</div></section>
+<footer class="footer"><div class="wish">Merry Christmas & Happy New Year</div><p>May your days be filled with peace, kindness and happiness.</p><div class="footnote">CHRISTMAS WONDERLAND · EDUCATIONAL WEBSITE</div></footer>
+
+<script>
+const historyItems=[...document.querySelectorAll('#historyMore .history-line')];
+const faithItems=[...document.querySelectorAll('#faithMore .faith-line')];
+document.getElementById('historyShort').innerHTML=historyItems.slice(0,5).map(x=>x.outerHTML).join('');
+document.getElementById('faithShort').innerHTML=faithItems.slice(0,5).map(x=>x.outerHTML).join('');
+document.querySelectorAll('.more').forEach(btn=>btn.addEventListener('click',()=>{const el=document.getElementById(btn.dataset.target);const open=el.classList.toggle('open');btn.textContent=open?'ย่อเนื้อหา':'อ่านประวัติฉบับเต็ม'}));
+const quiz=[["วันคริสต์มาสตรงกับวันที่เท่าใดในธรรมเนียมสากล?", ["25 ธันวาคม", "1 มกราคม", "14 กุมภาพันธ์", "31 ตุลาคม"], 0], ["คริสเตียนระลึกถึงเหตุการณ์ใดในวันคริสต์มาส?", ["การประสูติของพระเยซู", "การเดินทางของเปาโล", "วันอีสเตอร์", "การสร้างโบสถ์"], 0], ["คัมภีร์ศักดิ์สิทธิ์ของศาสนาคริสต์เรียกว่าอะไร?", ["พระไตรปิฎก", "พระคัมภีร์ไบเบิล", "อัลกุรอาน", "พระเวท"], 1], ["พระเยซูมีความสำคัญอย่างไรต่อศาสนาคริสต์?", ["เป็นบุคคลสำคัญสูงสุดของศาสนา", "เป็นจักรพรรดิโรมัน", "เป็นนักสำรวจ", "เป็นกษัตริย์อังกฤษ"], 0], ["พระคัมภีร์ไม่ได้ระบุข้อมูลใดเกี่ยวกับการประสูติของพระเยซู?", ["วันและเดือนที่แน่นอน", "ชื่อพระเยซู", "เรื่องราวในพระวรสาร", "สถานที่ในเรื่องเล่า"], 0], ["หลักฐานการฉลองวันที่ 25 ธันวาคมในกรุงโรมปรากฏในช่วงใด?", ["คริสต์ศตวรรษที่ 4", "คริสต์ศตวรรษที่ 12", "คริสต์ศตวรรษที่ 20", "คริสต์ศตวรรษที่ 1 ก่อนคริสตกาล"], 0], ["นักบุญนิโคลัสเกี่ยวข้องกับสัญลักษณ์ใด?", ["ซานตาคลอส", "ต้นปาล์ม", "กระต่ายอีสเตอร์", "โคมลอย"], 0], ["ต้นคริสต์มาสสมัยใหม่ได้รับความนิยมจากภูมิภาคใดในยุโรป?", ["ดินแดนที่ใช้ภาษาเยอรมัน", "ทะเลทรายซาฮารา", "แอนตาร์กติกา", "หมู่เกาะแปซิฟิก"], 0], ["เทศกาลใดระลึกถึงการฟื้นคืนพระชนม์ของพระเยซู?", ["อีสเตอร์", "คริสต์มาส", "ฮาโลวีน", "วันปีใหม่"], 0], ["ศาสนาคริสต์เกิดขึ้นในช่วงคริสต์ศตวรรษใด?", ["ศตวรรษที่ 1", "ศตวรรษที่ 10", "ศตวรรษที่ 15", "ศตวรรษที่ 21"], 0], ["อัครสาวกเปาโลมีบทบาทเด่นด้านใด?", ["เผยแผ่ศาสนาคริสต์", "สร้างพีระมิด", "ประดิษฐ์แท่นพิมพ์", "ก่อตั้งกรุงโรม"], 0], ["ค.ศ. 313 เกี่ยวข้องกับเหตุการณ์ใด?", ["การเปิดเสรีให้คริสเตียนนับถือศาสนา", "การกำหนดวันปีใหม่", "การสร้างต้นคริสต์มาส", "การเริ่มใช้ปฏิทินสากล"], 0], ["ข้อใดเป็นนิกายสำคัญของศาสนาคริสต์?", ["โรมันคาทอลิก", "เถรวาท", "มหายาน", "ชินโต"], 0], ["สีใดมักพบในการตกแต่งคริสต์มาส?", ["แดงและเขียว", "ม่วงและดำเท่านั้น", "ฟ้าและส้มเท่านั้น", "เทาและน้ำตาลเท่านั้น"], 0], ["ข้อใดเป็นคุณค่าที่มักเชื่อมโยงกับคริสต์มาส?", ["การแบ่งปันและความปรารถนาดี", "การแข่งขันเอาชนะผู้อื่น", "การกีดกันคนต่างความเชื่อ", "การสะสมสิ่งของ"], 0]];let index=0,score=0,locked=false;
+const santa=document.getElementById('santa'),qEl=document.getElementById('question'),aEl=document.getElementById('answers'),fEl=document.getElementById('feedback'),nEl=document.getElementById('next'),rEl=document.getElementById('restart');
+function render(){locked=false;const q=quiz[index];document.getElementById('counter').textContent=`ข้อ ${index+1} จาก ${quiz.length}`;document.getElementById('score').textContent=`คะแนน ${score} / ${quiz.length}`;document.getElementById('bar').style.width=`${index/quiz.length*100}%`;qEl.textContent=q[0];aEl.innerHTML='';fEl.textContent='';nEl.hidden=true;rEl.hidden=true;santa.textContent='🎅';santa.className='santa';q[1].forEach((v,i)=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>choose(i,b);aEl.appendChild(b)})}
+function choose(choice,button){if(locked)return;locked=true;const q=quiz[index],buttons=[...aEl.children];buttons.forEach(b=>b.disabled=true);if(choice===q[2]){score++;button.classList.add('correct');fEl.textContent='ถูกต้อง! ซานต้าดีใจมาก!';santa.textContent='🎅';santa.className='santa happy'}else{button.classList.add('wrong');buttons[q[2]].classList.add('correct');fEl.textContent='ยังไม่ถูกนะ ลองจำคำตอบที่ถูกไว้';santa.textContent='😭🎅';santa.className='santa sad'}document.getElementById('score').textContent=`คะแนน ${score} / ${quiz.length}`;document.getElementById('bar').style.width=`${(index+1)/quiz.length*100}%`;if(index<quiz.length-1)nEl.hidden=false;else{rEl.hidden=false;fEl.textContent+=` จบเกมแล้ว ได้ ${score} จาก ${quiz.length} คะแนน`}}
+nEl.onclick=()=>{index++;render()};rEl.onclick=()=>{index=0;score=0;render()};render();
+document.getElementById('qrUpload').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const img=document.createElement('img');img.src=URL.createObjectURL(f);img.alt='QR Code';const box=document.getElementById('qrPreview');box.innerHTML='';box.appendChild(img)});
+</script></body></html>
